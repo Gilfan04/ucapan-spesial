@@ -8,7 +8,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# ===== TEMA WARNA =====
+# ===== TEMA WARNA PINK / CREAM =====
 st.markdown("""
 <style>
 .stApp {
@@ -37,7 +37,7 @@ with st.container():
         "Semoga kita saling tumbuh dan berkembang menjadi lebih baik ya sayangku. "
         "Aku janji aku bakal usahakan yang terbaik buat kamu sayang.\n\n"
         "Semangaat terus kuliahnya ya meski cape dan banyak tugas, "
-        "jadiin aku tempat kamu cerita yang nyamam ya sayang.\n\n"
+        "jadiin aku tempat kamu cerita yang nyaman ya sayang.\n\n"
         "Jangan takut-takut terus buat masa depan kamu ya sayang, "
         "bagi cerita dan masa depan kamu sama aku biar kita bangun masa depan "
         "yang lebih cerah dan sukses ya sayang.\n\n"
@@ -57,7 +57,7 @@ with st.container():
 
 st.markdown("---")
 
-# ===== PILIHAN JAWABAN (INTERAKTIF) =====
+# ===== PILIHAN PERASAAN =====
 st.markdown("## 💕 Setelah baca ini, perasaan kamu gimana? 💕")
 
 choice = st.radio(
@@ -69,6 +69,7 @@ choice = st.radio(
     )
 )
 
+# ===== ANIMASI LOVE SETELAH MEMILIH =====
 if choice:
     st.balloons()
 
@@ -79,13 +80,17 @@ if choice:
     else:
         st.success("Karena kamu memang sangat disayang 🤍")
 
-    cols = st.columns(6)
-    for i in range(30):
-        with cols[i % 6]:
-            st.write(random.choice(["❤️", "💖", "💗", "🌸", "💐", "✨"]))
-        time.sleep(0.04)
+    st.markdown("### 💖 Love is in the air 💖")
 
-# ===== FOOTER =====
+    # animasi love mengalir
+    area = st.empty()
+    for _ in range(20):
+        hearts = " ".join(
+            random.choice(["❤️", "💖", "💗", "💞", "✨", "🌸"])
+            for _ in range(random.randint(6, 12))
+        )
+        area.markdown(f"<h2 style='text-align:center'>{hearts}</h2>", unsafe_allow_html=True)
+        time.sleep(0.15)
+
 st.markdown("---")
-st.markdown("### 🌷 Terima kasih sudah membaca 🌷")
-st.caption("dibuat dengan penuh rasa sayang 🤍")
+st.caption("dibuat dengan penuh rasa sayang 🤍")sa sayang 🤍")
